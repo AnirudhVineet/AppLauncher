@@ -55,6 +55,18 @@ while True:
                     os.system(f'taskkill /f /im {apps_close[app]}')
                     break
 
+            if text.startswith("youtube search "):
+                query = text[14:]
+                webbrowser.open("https://www.youtube.com/results?search_query=" + query)
+
+            if text.startswith("google search "):
+                query = text[13:]
+                webbrowser.open("https://www.google.com/search?q=" + query)
+
+            if text.startswith("brave search "):
+                query = text[12:]
+                webbrowser.open("https://search.brave.com/search?q=" + query)
+
             if text == "close tab":
                 pyautogui.hotkey('ctrl', 'w')
 
@@ -86,3 +98,4 @@ while True:
 
     except sr.UnknownValueError:
         print("❌ Could not understand audio, please try again.")
+
